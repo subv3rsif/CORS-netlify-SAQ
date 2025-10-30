@@ -1,0 +1,40 @@
+# Configuration Netlify pour Street Art Quest (SAQ)
+
+[build]
+  # Pas de build pour l'instant (fonctions uniquement)
+  publish = "public"
+  functions = "netlify/functions"
+
+# Redirections API vers les Netlify Functions
+[[redirects]]
+  from = "/api/start"
+  to = "/.netlify/functions/start"
+  status = 200
+
+[[redirects]]
+  from = "/api/scan"
+  to = "/.netlify/functions/scan"
+  status = 200
+
+[[redirects]]
+  from = "/api/answer"
+  to = "/.netlify/functions/answer"
+  status = 200
+
+[[redirects]]
+  from = "/api/artworks"
+  to = "/.netlify/functions/artworks"
+  status = 200
+
+# Headers CORS globaux (sécurité supplémentaire)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type"
+
+# Configuration des fonctions
+[functions]
+  # Timeout (max 10s sur le plan gratuit)
+  node_bundler = "esbuild"
